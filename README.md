@@ -3,7 +3,9 @@
 [Notelet](https://github.com/yanye321/notelet) 的 Homebrew tap（仅 Apple Silicon）。
 
 ```bash
-brew install --cask yanye321/tap/notelet
+brew tap yanye321/tap
+brew trust yanye321/tap   # 新版 Homebrew 要先信任第三方 tap
+brew install --cask notelet
 ```
 
 应用为 ad-hoc 签名、未公证，cask 安装后会去掉隔离标记，首次打开不会被拦。
