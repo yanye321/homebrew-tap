@@ -1,0 +1,28 @@
+name: Update cask
+
+# 每天检查一次 yanye321/notelet 有没有新发布的 macOS 版本；也可以在 Actions 页手动触发。
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Update Casks/notelet.rb
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/update-cask.sh
+      - name: Commit
+        run: |
+          if git diff --quiet; then echo "up to date"; exit 0; fi
+          version=$(sed -n 's/^  version "\(.*\)"/\1/p' Casks/notelet.rb)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "chore: notelet $version"
+          git push
