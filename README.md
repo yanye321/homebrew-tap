@@ -10,7 +10,7 @@ brew install --cask notelet
 
 应用为 ad-hoc 签名、未公证，cask 安装后会去掉隔离标记，首次打开不会被拦。
 
-Casks/notelet.rb 由 `.github/workflows/update-cask.yml` 每天从 notelet 已发布的 macOS Release 更新。
+Casks/notelet.rb 由 `.github/workflows/update-cask.yml` 每天从 notelet 已发布的 Release（带 macOS dmg） 更新。
 
 ---
 
