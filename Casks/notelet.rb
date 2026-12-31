@@ -1,6 +1,6 @@
 cask "notelet" do
-  version "0.9.7"
-  sha256 "4deaca92921a205930053d58be70fb4874ba03c99ca0216f0cedc948460e917e"
+  version "0.9.8"
+  sha256 "47f8dc71218834b26c6e3eb3778df2628d4c2873134b3c54b5bb7cdf08600012"
 
   url "https://github.com/yanye321/notelet/releases/download/v#{version}/Notelet-#{version}-macos-arm64.dmg"
   name "Notelet"
